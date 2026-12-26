@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GeoQuest - a consent-based treasure hunt game using your device location.">
+  <title>GeoQuest | Treasure Hunt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="GeoQuest home"><span class="brand-icon">🧭</span> GeoQuest</a>
+      <div class="language-switch" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="ar" type="button">ع</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">THE ADVENTURE STARTS HERE</div>
+      <h1 data-i18n="title">Find the hidden treasure.</h1>
+      <p class="intro" data-i18n="intro">Your mission is simple: let GeoQuest check your location, then unlock your treasure clue.</p>
+      <div class="treasure-art" aria-hidden="true">
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+        <div class="island">🌴</div>
+        <div class="chest">🧰</div>
+        <div class="sand">〰️ 〰️ 〰️</div>
+      </div>
+    </section>
+
+    <section class="mission-card" aria-labelledby="mission-title">
+      <div class="card-heading">
+        <span class="step-pill" data-i18n="step">YOUR MISSION</span>
+        <span class="status-dot" id="statusDot"></span>
+      </div>
+      <h2 id="mission-title" data-i18n="missionTitle">Unlock your treasure map</h2>
+      <p class="card-copy" data-i18n="permissionNote">GeoQuest only reads your location after you press the button and approve your browser's permission request. Your coordinates stay on this device; this page does not send them to a server.</p>
+      <button id="locateBtn" class="primary-btn" type="button">
+        <span>📍</span><span data-i18n="locate">Find my location</span>
+      </button>
+      <p id="message" class="message" role="status" aria-live="polite" data-i18n="ready">Ready when you are, explorer.</p>
+
+      <div id="results" class="results hidden">
+        <div class="success-banner"><span>🏴‍☠️</span><span data-i18n="found">Location found! Your treasure clue is unlocked.</span></div>
+        <div class="coordinates">
+          <div class="coordinate"><span data-i18n="latitude">LATITUDE</span><strong id="latitude">—</strong></div>
+          <div class="coordinate"><span data-i18n="longitude">LONGITUDE</span><strong id="longitude">—</strong></div>
+          <div class="coordinate"><span data-i18n="accuracy">ACCURACY</span><strong id="accuracy">—</strong></div>
+        </div>
+        <div class="clue-box">
+          <span class="clue-icon">🗝️</span>
+          <div><strong data-i18n="clueTitle">Your treasure clue</strong><p data-i18n="clue">The treasure is wherever your adventure takes you. Keep these coordinates safe!</p></div>
+        </div>
+        <a id="mapLink" class="map-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openMap">Open coordinates on OpenStreetMap ↗</a>
+        <button id="refreshBtn" class="secondary-btn" type="button" data-i18n="refresh">Update my location</button>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="footer">A small adventure. Your choice, your location.</span>
+      <span>GeoQuest © <span id="year"></span></span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
